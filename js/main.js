@@ -29,11 +29,15 @@ function hero() {
     let fs = 200;
     o.font = `800 ${fs}px "Inter Tight"`;
     const larg = o.measureText('GONÇALVES').width;
-    fs = Math.min(fs * (W * (cel ? 0.9 : 0.72)) / larg, H * (cel ? 0.15 : 0.23));
+    // o nome cabe entre o menu e o texto de baixo, em qualquer altura de tela
+    const pe = $('.hero-foot .wrap');
+    const topoPe = pe ? pe.getBoundingClientRect().top - cv.getBoundingClientRect().top - 16 : H * 0.7;
+    const topo = 80, livre = Math.max(110, topoPe - 32 - topo);
+    fs = Math.min(fs * (W * (cel ? 0.9 : 0.72)) / larg, livre / 1.9);
     o.font = `800 ${fs}px "Inter Tight"`;
     o.textAlign = 'center';
     o.fillStyle = '#fff';
-    const lh = fs * 0.9, base = H * (cel ? 0.38 : 0.36) + fs * 0.36;
+    const lh = fs * 0.9, base = topo + (livre - 1.9 * fs) / 2 + fs * 0.76;
     o.fillText('PEDRO', W / 2, base);
     o.fillText('GONÇALVES', W / 2, base + lh);
     const d = o.getImageData(0, 0, W, H).data;
